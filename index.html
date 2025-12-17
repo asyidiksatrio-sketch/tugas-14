@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Volume Bangun Ruang</title>
+<style>
+body {
+font-family: 'Segoe UI', sans-serif;
+background: #09e4e8;
+display: flex;
+justify-content: center;
+padding-top: 40px;
+}
+.container {
+background: white;
+padding: 25px;
+border-radius: 15px;
+box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+width: 420px;
+}
+h2, h3 {
+text-align: center;
+color: #000000;
+}
+.menu button {
+background: #00fff7;
+color: rgb(2, 2, 2);
+border: none;
+border-radius: 8px;
+padding: 10px;
+margin: 5px 0;
+width: 100%;
+font-size: 16px;
+cursor: pointer;
+}
+.menu button:hover {
+background: #00fff7;
+}
+.halaman {
+display: none;
+}
+label {
+font-weight: 500;
+color: #000000;
+}
+input {
+width: 100%;
+padding: 8px;
+margin-top: 3px;
+margin-bottom: 10px;
+border-radius: 6px;
+border: 1px solid #000000;
+}
+.hitung {
+background: #0027d5f6;
+color: white;
+border: none;
+padding: 10px;
+width: 100%;
+border-radius: 8px;
+cursor: pointer;
+font-size: 16px;
+}
+.hitung:hover {
+background: #ff0101;
+}
+.hasil {
+margin-top: 15px;
+background: #000000;
+padding: 10px;
+border-radius: 8px;
+text-align: center;
+font-weight: bold;
+color: #00ffea;
+}
+.kembali {
+margin-top: 10px;
+background: transparent;
+color: #000000;
+border: none;
+cursor: pointer;
+text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Hitung Volume Bangun Ruang</h2>
+
+<div class="menu">
+<button onclick="buka('balok')">Balok</button>
+<button onclick="buka('tabung')">Tabung</button>
+<button onclick="buka('bola')">Bola</button>
+<button onclick="buka('prisma')">Prisma Segitiga</button>
+<button onclick="buka('kerucut')">Kerucut</button>
+</div>
+
+<div id="balok" class="halaman">
+<h3>Balok</h3>
+<label>Panjang</label>
+<input type="number" id="p">
+<label>Lebar</label>
+<input type="number" id="l">
+<label>Tinggi</label>
+<input type="number" id="t">
+<button class="hitung" onclick="hitungBalok()">Hitung</button>
+<div class="hasil" id="hasilBalok"></div>
+<button class="kembali" onclick="kembali()">← Kembali ke Menu</button>
+</div>
+
+<div id="tabung" class="halaman">
+<h3>Tabung</h3>
+<label>Jari-jari</label>
+<input type="number" id="rt">
+<label>Tinggi</label>
+<input type="number" id="tt">
+<button class="hitung" onclick="hitungTabung()">Hitung</button>
+<div class="hasil" id="hasilTabung"></div>
+<button class="kembali" onclick="kembali()">← Kembali ke Menu</button>
+</div>
+
+<div id="bola" class="halaman">
+<h3>Bola</h3>
+<label>Jari-jari</label>
+<input type="number" id="rb">
+<button class="hitung" onclick="hitungBola()">Hitung</button>
+<div class="hasil" id="hasilBola"></div>
+<button class="kembali" onclick="kembali()">← Kembali ke Menu</button>
+</div>
+
+<div id="prisma" class="halaman">
+<h3>Prisma Segitiga</h3>
+<label>Tinggi Alas</label>
+<input type="number" id="ta">
+<label>Panjang Alas</label>
+<input type="number" id="pa">
+<label>Tinggi Prisma</label>
+<input type="number" id="tp">
+<button class="hitung" onclick="hitungPrisma()">Hitung</button>
+<div class="hasil" id="hasilPrisma"></div>
+<button class="kembali" onclick="kembali()">← Kembali ke Menu</button>
+</div>
+
+<div id="kerucut" class="halaman">
+<h3>Kerucut</h3>
+<label>Jari-jari Alas</label>
+<input type="number" id="rk">
+<label>Tinggi</label>
+<input type="number" id="tk">
+<button class="hitung" onclick="hitungKerucut()">Hitung</button>
+<div class="hasil" id="hasilKerucut"></div>
+<button class="kembali" onclick="kembali()">← Kembali ke Menu</button>
+</div>
+</div>
+<script>
+function buka(id) {
+document.querySelector('.menu').style.display = 'none';
+document.querySelectorAll('.halaman').forEach(h => h.style.display = 'none');
+document.getElementById(id).style.display = 'block';
+}
+function kembali() {
+document.querySelectorAll('.halaman').forEach(h => h.style.display = 'none');
+document.querySelector('.menu').style.display = 'block';
+}
+function hitungBalok() {
+hasilBalok.innerHTML = "Volume = " + (p.value * l.value * t.value);
+}
+function hitungTabung() {
+hasilTabung.innerHTML = "Volume = " + (3.14 * rt.value * rt.value * tt.value);
+}
+function hitungBola() {
+hasilBola.innerHTML = "Volume = " + (3.14 * rb.value * rb.value * rb.value);
+}
+function hitungPrisma() {
+hasilPrisma.innerHTML = "Volume = " + (0.5 * ta.value * pa.value * tp.value);
+}
+function hitungKerucut() {
+hasilKerucut.innerHTML =
+"Volume = " + ((1/3) * 3.14 * rk.value * rk.value * tk.value);
+}
+</script>
+</body>
+</html>
